@@ -1,9 +1,11 @@
 <?php
-use App\Http\Resources\UserResource;
-use App\Models\User;
+
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use App\Http\Resources\BookResource;
+use App\Models\Book;
+use Illuminate\Http\Resources\Json\AnonymousResourceCollection; // <--- ADD THIS LINE
 
-Route::get('/users', function (Request $request) {
-    return UserResource::collection(User::all()); // <-- Added semicolon
-}); // <-- Added semicolon
+Route::get('/books', function (): AnonymousResourceCollection { 
+    return BookResource::collection(Book::all());
+});
